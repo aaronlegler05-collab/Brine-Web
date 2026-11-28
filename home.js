@@ -23,6 +23,23 @@
     reels.forEach(function (v) { vo.observe(v); });
   }
 
+  // Our Work arrows scroll the reel row one video at a time
+  var row = document.querySelector('.reels'), nav = document.querySelector('.reels-nav');
+  if (row && nav) {
+    var prev = nav.querySelector('.prev'), next = nav.querySelector('.next');
+    var step = function () { var r = row.querySelector('.reel'); return r ? r.offsetWidth + 20 : row.clientWidth; };
+    var sync = function () {
+      prev.disabled = row.scrollLeft < 5;
+      next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 5;
+      nav.hidden = row.scrollWidth <= row.clientWidth + 5;
+    };
+    prev.addEventListener('click', function () { row.scrollBy({ left: -step() }); });
+    next.addEventListener('click', function () { row.scrollBy({ left: step() }); });
+    row.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
   // Add-on buttons tick the matching checkbox in the form
   document.querySelectorAll('[data-addon]').forEach(function (a) {
     a.addEventListener('click', function () {
