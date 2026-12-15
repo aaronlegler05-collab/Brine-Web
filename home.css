@@ -60,7 +60,7 @@ a{color:inherit}
 .menu-btn{display:none;font:600 .88rem/1 var(--sans);background:var(--card-2);color:var(--text);border:0;border-radius:10px;padding:11px 14px;margin-left:6px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:170px 20px 260px}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:170px 20px 200px}
 .badge{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--lime)}
 .hero h1{margin-top:26px;max-width:15ch;font-weight:600;font-size:clamp(2.7rem,6.6vw,5.6rem);line-height:1.02;letter-spacing:-.045em}
@@ -273,7 +273,7 @@ a{color:inherit}
   .hero{padding:140px 18px 200px}
 }
 @media (max-width:560px){
-  .plans,.steps,.row2,.foot-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
   .compare .col{padding:28px 22px}
   .cta-row .btn{flex:1 1 100%}
 }
@@ -325,3 +325,109 @@ a{color:inherit}
 @media (prefers-reduced-motion:no-preference){.book.ms .step.on{animation:stepIn .35s var(--ease)}}
 @keyframes stepIn{from{opacity:0;transform:translateY(10px)}}
 @media (max-width:560px){.choices{grid-template-columns:1fr}}
+
+/* Reviews */
+.review{max-width:820px;margin:0 auto;padding:clamp(32px,5vw,56px) clamp(24px,5vw,56px);border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+.review .stars{display:flex;justify-content:center;gap:6px;margin:0 0 22px;color:var(--lime)}
+.review .stars svg{width:24px;height:24px}
+.review blockquote{margin:0}
+.review blockquote p{font:400 clamp(1.15rem,2vw,1.45rem)/1.55 var(--serif);color:var(--text);text-wrap:pretty}
+.review blockquote strong{color:var(--lime);font-weight:700}
+.review figcaption{margin-top:26px;color:var(--muted);font-size:.95rem}
+.review figcaption b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:2px}
+/* Booking step after the form sends */
+.book-next h3{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:0 0 10px;outline:0}
+.book-next>p{color:var(--muted);margin:0 0 18px}
+.book-cal{border-radius:14px;overflow:hidden;background:#16291f;box-shadow:inset 0 0 0 1px var(--line)}
+/* Google's booking page has no dark mode: invert it and turn the hues back so blues stay blue */
+.book-cal iframe{display:block;width:100%;height:640px;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.9)}
+.book.booking .step,.book.booking .ms-progress,.book.booking>.form-foot,.book.booking .form-status{display:none!important}
+
+/* Pricing promise link and page */
+.head .why-link{margin-top:14px}
+.why-link a{display:inline-flex;align-items:center;gap:6px;color:var(--lime);font-weight:600;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.why-link a:hover{color:var(--lime-2)}
+.why-link svg{width:16px;height:16px}
+.prices-why{max-width:820px;margin:0 auto}
+.prices-why .chapter p+p{margin-top:12px}
+.prices-why .chapter a{color:var(--lime)}
+
+/* ---------- Phone ease-of-use (Dec 2026) ---------- */
+.m-only,.menu-extra,.mbar,.swipe-hint{display:none}
+.svc .more{margin-top:18px}
+.svc .more a,.why-link a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--lime);font-weight:600;text-decoration:none}
+.svc .more a:hover{color:var(--lime-2)}
+.svc .more svg{width:16px;height:16px}
+.faq-search{max-width:820px;margin:0 auto 14px}
+.faq-search input{width:100%;font:inherit;font-size:1rem;color:var(--text);background:var(--card);border:0;border-radius:14px;padding:15px 18px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.faq-search input::placeholder{color:#7f8c82;opacity:1}
+.faq-search input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--lime)}
+.faq-empty{max-width:820px;margin:0 auto 14px;color:var(--muted)}
+.faq-empty a{color:var(--lime-2)}
+.ms-resume{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:rgba(168,214,91,.1);color:var(--lime-2);font-size:.9rem;font-weight:600}
+.ms-resume .linkbtn{color:var(--text);margin-left:6px}
+.totop{position:fixed;right:16px;bottom:16px;z-index:45;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--card-2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line),0 10px 24px -10px rgba(0,0,0,.7);cursor:pointer;transition:background .2s,color .2s,opacity .25s}
+.totop:hover{background:var(--lime);color:var(--ink)}
+.totop svg{width:22px;height:22px}
+.totop[hidden]{display:none}
+.direct a{display:inline-flex;align-items:center;min-height:44px}
+body:has(.notice:not([hidden])) .totop{display:none}
+
+@media (max-width:760px){
+  /* Full-screen menu with every section, plus Call and Book */
+  .m-only{display:block}
+  body:has(.links.open){overflow:hidden}
+  body:has(.links.open) .pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--card)}
+  .links.open{position:fixed;inset:0;z-index:-1;display:flex;flex-direction:column;gap:0;padding:96px 22px max(24px,env(safe-area-inset-bottom));border-radius:0;background:var(--bg);box-shadow:none;overflow-y:auto}
+  .links.open a:not(.btn){padding:15px 4px;font-size:1.3rem;font-weight:600;color:var(--text);border-radius:0;border-bottom:1px solid var(--line)}
+  .links.open .menu-extra{display:grid;gap:10px;margin-top:auto;padding-top:24px}
+  .menu-extra .btn{width:100%;min-height:52px;font-size:1rem}
+  .links .menu-extra .btn-lime{color:var(--ink)}
+  .links .menu-extra .btn-dark{color:var(--text)}
+  .foot-grid a{min-height:36px}
+  .menu-extra svg,.mbar svg{width:18px;height:18px}
+
+  /* Sticky Call / Book bar */
+  .mbar{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:44;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:rgba(10,21,16,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line);transition:transform .3s var(--ease)}
+  .mbar .btn{min-height:48px;width:100%}
+  .mbar.away,body:has(.links.open) .mbar,body:has(.notice:not([hidden])) .mbar{transform:translateY(110%)}
+  body{padding-bottom:76px}
+  .totop{bottom:84px;right:12px;width:44px;height:44px}
+
+  /* Slim cookie notice that doesn't cover the hero buttons */
+  .notice{left:10px;right:10px;bottom:10px;max-width:none;padding:12px 14px;font-size:.82rem;line-height:1.4;border-radius:14px}
+  .notice h2{display:none}
+  .notice .row{margin-top:10px;flex-wrap:nowrap}
+  .notice .row .btn{flex:1}
+
+  /* Swipeable plans and add-ons */
+  .swipe-hint{display:block;text-align:center;margin:-28px 0 14px;font-size:.85rem;color:var(--muted)}
+  .addons .swipe-hint{margin:0 0 12px;text-align:left}
+  .plans,.addon-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 6px;margin-left:-2px;margin-right:-2px}
+  .plans::-webkit-scrollbar,.addon-grid::-webkit-scrollbar{display:none}
+  .plan,.addon{scroll-snap-align:center}
+  .addon-grid{grid-auto-columns:78%}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+  .dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer;transition:background .2s,width .2s}
+  .dots button[aria-current="true"]{width:24px;border-radius:999px;background:var(--lime)}
+
+  /* Shorter services and process */
+  .svc .card ul{display:none}
+  .steps{grid-template-columns:1fr;gap:18px;text-align:left}
+  .steps li{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
+  .steps .ico{grid-row:span 2;margin:2px 0 0}
+  .steps .ico svg{width:32px;height:32px;margin:0}
+  .steps p{margin-top:4px}
+
+  /* Two-column footer with comfortable tap targets */
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .foot-id{grid-column:1/-1}
+  .foot-grid a{display:inline-flex;align-items:center}
+  .foot-grid>div{gap:2px}
+  .hero{min-height:0;padding-top:120px;padding-bottom:64px}
+  .sec{padding:52px 18px}
+  .sec .head{margin-bottom:30px}
+  .statement{padding:44px 18px}
+  .foot{padding-top:48px}
+}
+@media (min-width:761px){.dots{display:none}}

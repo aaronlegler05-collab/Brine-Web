@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'><rect x='9' y='0' width='22' height='6' rx='2' fill='%2311241b'/><path d='M6 20 Q14 16 20 19 T35 19 V47 a5 5 0 0 1-5 5 H10 a5 5 0 0 1-5-5 Z' fill='%23a8d65b'/><rect x='3.5' y='10.5' width='33' height='44' rx='8' fill='none' stroke='%2311241b' stroke-width='3'/><rect x='15' y='16' width='10' height='32' rx='5' fill='%2311241b'/></svg>">
 <link rel="apple-touch-icon" href="assets/logo-square.png">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=26">
+<link rel="stylesheet" href="home.css?v=33">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"Brine Creative","alternateName":["Brine Creative LLC","Brine Marketing"],"url":"https://brinemarketing.com/"}
 </script>
@@ -65,6 +65,9 @@
     <ellipse cx="20" cy="31" rx="1.3" ry="1.9" fill="var(--jar-ground,#0a1510)"/>
     <ellipse cx="20" cy="38" rx="1.3" ry="1.9" fill="var(--jar-ground,#0a1510)"/>
   </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -80,11 +83,15 @@
   <nav class="pill" aria-label="Main">
     <a class="brand" href="index.html" aria-label="Brine Creative, home"><svg aria-hidden="true"><use href="#jar"/></svg><span aria-hidden="true">Brine</span></a>
     <div class="links" id="site-nav">
+      <a class="m-only" href="#work">Our work</a>
+      <a class="m-only" href="#reviews">Reviews</a>
       <a href="#services">Services</a>
       <a href="#process">Process</a>
       <a href="#plans">Plans</a>
       <a href="about.html">About</a>
       <a href="#faq">FAQ</a>
+      <a class="m-only" href="#contact">Contact</a>
+      <div class="menu-extra"><a class="btn btn-dark" href="tel:+19705873824"><svg aria-hidden="true"><use href="#phone"/></svg>Call (970) 587-3824</a><a class="btn btn-lime" href="#contact">Book a free call</a></div>
     </div>
     <a class="btn btn-lime btn-sm" href="#contact">Book a call</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -141,6 +148,19 @@
     <a class="btn btn-lime" href="#contact">Book a free consult <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </section>
 
+  <!-- REVIEWS -->
+  <section class="sec" id="reviews" aria-labelledby="reviews-title">
+    <div class="head">
+      <p class="tag">Reviews</p>
+      <h2 id="reviews-title">Straight from our clients.</h2>
+    </div>
+    <figure class="review">
+      <p class="stars" role="img" aria-label="5 out of 5 stars"><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg><svg aria-hidden="true"><use href="#star"/></svg></p>
+      <blockquote><p>Brine Creative is top-tier! Aaron handles all of our videography, Meta content, and advertising, and we couldn't be happier with the results. The videos and ads consistently perform very well and have been a great asset to our business. If you're a Northern Colorado business looking for high-quality advertising, Meta content, or videography, I highly recommend Brine Creative. <strong>A+ experience!</strong></p></blockquote>
+      <figcaption><b>Under the Son</b>Google review</figcaption>
+    </figure>
+  </section>
+
   <!-- SERVICES -->
   <section class="sec" id="services" aria-labelledby="services-title">
     <div class="head">
@@ -153,16 +173,19 @@
         <h3><a href="short-form-video.html">Short-form video</a></h3>
         <p>Reels, TikToks and Shorts made for your business and the people who already live near it.</p>
         <ul><li>Scripts and hooks written for you</li><li>Filmed on site at your business</li><li>Edited, with captions</li><li>Vertical-first, ready to post</li></ul>
+        <p class="more"><a href="short-form-video.html">More about short-form video <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </article>
       <article class="card g-tr">
         <h3><a href="meta-ads.html">Meta ads</a></h3>
         <p>We turn your best videos into Facebook and Instagram ads aimed at people in your area.</p>
         <ul><li>Campaign setup and strategy</li><li>Local audience targeting</li><li>Ongoing adjustments</li><li>Plain-English reporting</li></ul>
+        <p class="more"><a href="meta-ads.html">More about Meta ads <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </article>
       <article class="card wide g-bl">
         <h3><a href="social-media-management.html">Page management</a></h3>
         <p>A steady, professional presence. We plan, post and keep your page active week after week.</p>
         <ul><li>Content calendar</li><li>Scheduled weekly uploads</li><li>Instagram carousel posts</li><li>Captions and hashtags</li><li>Consistent profile and branding</li></ul>
+        <p class="more"><a href="social-media-management.html">More about page management <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </article>
     </div>
   </section>
@@ -218,8 +241,10 @@
       <p class="tag">Plans</p>
       <h2 id="plans-title">Simple pricing, <strong class="hl">all of it.</strong></h2>
       <p>Start with one video, or go monthly. Every video is scripted, filmed and edited by our team.</p>
+      <p class="why-link"><a href="why-we-show-prices.html">Why we show our prices up front <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
     </div>
-    <div class="plans">
+    <p class="swipe-hint" aria-hidden="true">Swipe to see all 4 plans</p>
+    <div class="plans" data-swipe>
       <article class="plan">
         <h3>One-time shoot</h3>
         <p class="sub">Try us with a single video</p>
@@ -255,7 +280,8 @@
     </div>
     <div class="addons">
       <h3 class="addons-title">Add-ons <span>mix and match with any plan</span></h3>
-      <div class="addon-grid">
+      <p class="swipe-hint" aria-hidden="true">Swipe to see all add-ons</p>
+      <div class="addon-grid" data-swipe>
       <article class="addon">
         <h4>Long-form video</h4>
         <p class="addon-desc">One 8 to 10 minute video for YouTube, Facebook or your website. Great for walkthroughs, behind-the-scenes and customer stories.</p>
@@ -332,6 +358,11 @@
       <p class="tag">FAQ</p>
       <h2 id="faq-title">Questions, answered.</h2>
     </div>
+    <div class="faq-search">
+      <label class="sr-only" for="faq-q">Search the questions</label>
+      <input id="faq-q" type="search" placeholder="Search questions, like contract or ad spend" autocomplete="off">
+    </div>
+    <p class="faq-empty" id="faq-empty" role="status" hidden>No questions match that. Ask us in the form below, or call <a href="tel:+19705873824">(970) 587-3824</a>.</p>
     <div class="faq">
       <details><summary>Do I need to write the scripts or come up with ideas?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
         <div class="ans"><p>No. Every package includes scripting. We learn your business and write hooks and scripts for you. You approve them before we film.</p></div></details>
@@ -364,6 +395,7 @@
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
 
+        <p class="ms-resume" id="ms-resume" hidden>We saved your answers from last time. <button class="linkbtn" type="button" id="ms-restart">Start over</button></p>
         <div class="ms-progress" aria-hidden="true">
           <div class="ms-progress-top"><span id="ms-count">Step 1 of 6</span><span id="ms-pct">17%</span></div>
           <div class="ms-track"><div class="ms-fill" id="ms-fill"></div></div>
@@ -462,6 +494,12 @@
           <p id="form-privacy-note">Your request comes straight to us, and you'll get a copy by email.</p>
         </div>
         <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+          <div class="book-next" id="book-next" hidden>
+            <h3 tabindex="-1">Request sent. Want to lock in a time?</h3>
+            <p>Pick a time for your free consult call below, or skip it and we'll reach out within one business day.</p>
+            <div class="book-cal"><iframe title="Book a consult call with Brine Creative" loading="lazy"></iframe></div>
+            <div class="form-foot"><a class="btn btn-dark" href="thanks.html">Skip for now</a><a class="btn btn-lime" href="thanks.html">I booked my time <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          </div>
       </form>
     </div>
   </section>
@@ -494,13 +532,19 @@
   </div>
 </footer>
 
+<div class="mbar" id="mbar">
+  <a class="btn btn-dark" href="tel:+19705873824"><svg aria-hidden="true"><use href="#phone"/></svg>Call</a>
+  <a class="btn btn-lime" href="#contact">Book a free call <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+<button class="totop" id="totop" type="button" aria-label="Back to top" hidden><svg aria-hidden="true"><use href="#up"/></svg></button>
+
 <aside class="notice" id="cookie-notice" aria-labelledby="notice-title" hidden>
   <h2 id="notice-title">Cookies</h2>
   <p>We'd like to use cookies from Google Analytics and Meta to see how people use this site and to measure our ads. They only load if you accept. <a href="cookies.html">Cookie Policy</a></p>
   <div class="row"><button class="btn btn-lime btn-sm" type="button" data-consent="granted">Accept</button><button class="btn btn-dark btn-sm" type="button" data-consent="denied">Decline</button></div>
 </aside>
 
-<script src="site.js?v=13"></script>
-<script src="home.js?v=15"></script>
+<script src="site.js?v=16"></script>
+<script src="home.js?v=16"></script>
 </body>
 </html>

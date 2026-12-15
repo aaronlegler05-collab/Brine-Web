@@ -140,11 +140,54 @@
     document.getElementById('ms-count').textContent = 'Step ' + (current + 1) + ' of ' + steps.length;
     document.getElementById('ms-pct').textContent = pct + '%';
     if (focus) steps[current].querySelector('legend').focus({ preventScroll: true });
+    saveForm();
   }
+  // Remember answers on this device for 7 days, so a visitor who leaves halfway can pick up where they left off.
+  // Consent checkboxes are never saved. Cleared as soon as the request is sent.
+  var SAVE_KEY = 'brine-form', restoring = false;
+  function saveForm() {
+    if (restoring || !steps.length) return;
+    try {
+      var d = { s: current, t: Date.now(), v: {} }, any = false;
+      [].forEach.call(form.elements, function (el) {
+        if (!el.name || el.name.charAt(0) === '_' || el.type === 'hidden' || el.type === 'submit' || el.type === 'button') return;
+        if (el.type === 'radio') { if (el.checked) { d.v[el.name] = el.value; any = true; } }
+        else if (el.type === 'checkbox') { if (el.checked && el.name.indexOf('addon_') === 0) { d.v[el.name] = el.value; any = true; } }
+        else if (el.value.trim()) { d.v[el.name] = el.value; any = true; }
+      });
+      if (any) localStorage.setItem(SAVE_KEY, JSON.stringify(d)); else localStorage.removeItem(SAVE_KEY);
+    } catch (err) { /* storage blocked: nothing saved */ }
+  }
+  function clearSaved() { try { localStorage.removeItem(SAVE_KEY); } catch (err) {} }
+  function restoreForm() {
+    try {
+      var d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      if (!d || !d.v || Date.now() - d.t > 7 * 864e5) { clearSaved(); return 0; }
+      restoring = true;
+      Object.keys(d.v).forEach(function (n) {
+        var el = form.elements[n];
+        if (!el) return;
+        if (el.length !== undefined && el[0] && el[0].type === 'radio') [].forEach.call(el, function (r) { r.checked = r.value === d.v[n]; });
+        else if (el.type === 'checkbox') el.checked = true;
+        else el.value = d.v[n];
+      });
+      restoring = false;
+      var note = document.getElementById('ms-resume');
+      if (note) note.hidden = false;
+      return Math.max(0, Math.min(d.s || 0, steps.length - 1));
+    } catch (err) { restoring = false; return 0; }
+  }
+  form.addEventListener('input', saveForm);
+  form.addEventListener('change', saveForm);
+
   form.goToStepOf = function (el) { var i = steps.indexOf(el.closest('.step')); if (i >= 0) goTo(i); };
   if (steps.length) {
     form.classList.add('ms');
-    goTo(0);
+    goTo(restoreForm());
+    var restart = document.getElementById('ms-restart');
+    if (restart) restart.addEventListener('click', function () {
+      clearSaved(); form.reset(); document.getElementById('ms-resume').hidden = true; goTo(0, true);
+    });
     back.addEventListener('click', function () { goTo(current - 1, true); });
     next.addEventListener('click', function () {
       var biz = steps[current].querySelector('#f-business');
@@ -211,6 +254,22 @@
     status.dataset.kind = 'ok';
     status.textContent = 'Sending your request...';
 
+    // >>> Paste the Google Calendar appointment schedule link here (the full
+    // calendar.google.com/calendar/appointments/schedules/... address). Empty = go straight to thanks.html.
+    var BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3xRc2eVDtz-wV_3p-WU17BJH61Oa49qPnMDVdM-1oRIXl4uHV5vA1BvluJANTBQW3NuBugEj_F';
+    function showBooking() {
+      clearSaved();
+      var panel = document.getElementById('book-next');
+      if (!BOOKING_URL || !panel) { window.location.href = 'thanks.html'; return; }
+      try {
+        panel.querySelector('iframe').src = BOOKING_URL + (BOOKING_URL.indexOf('?') < 0 ? '?' : '&') + 'gv=true';
+        form.classList.add('booking');
+        panel.hidden = false;
+        panel.querySelector('h3').focus({ preventScroll: true });
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) { window.location.href = 'thanks.html'; }
+    }
+
     // >>> Paste the Google Apps Script web app URL here (see google-form-mailer.gs). Empty = use FormSubmit.
     var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJNkupeDy4ooZUXIi6_1I7VUnSX8MhSbO5boVh7E5vx67xWGhakM05u5pyI2cGjO1EDw/exec';
     var send = SCRIPT_URL
@@ -226,12 +285,13 @@
       .then(function (r) { return r.json(); })
       .then(function (res) {
         if (String(res.success) !== 'true') throw new Error(res.message || 'not sent');
-        window.location.href = 'thanks.html';
+        showBooking();
       })
       .catch(function () {
         // Background send failed (slow reply, ad blocker, flaky network). Fall back to a normal
         // form post so the request still reaches us; FormSubmit then sends the visitor to thanks.html.
         status.textContent = 'Still sending...';
+        clearSaved();
         [['_subject', data._subject], ['_cc', data._cc], ['_next', new URL('thanks.html', location.href).href]].forEach(function (p) {
           var input = form.querySelector('input[name="' + p[0] + '"]') || form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: p[0] }));
           input.value = p[1];
