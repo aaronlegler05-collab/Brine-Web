@@ -110,7 +110,7 @@
     }
   }
 
-  // Booking form: validates, then posts to FormSubmit, which emails us the request and emails the visitor a copy.
+  // Booking form: validates, then posts to Web3Forms, which emails us the request.
   var form = document.getElementById('book-form');
   if (!form) return;
   var status = document.getElementById('form-status');
@@ -238,7 +238,7 @@
       return;
     }
 
-    // Send in the background so the visitor never leaves our site. The visitor is CC'd, so they get a copy.
+    // Send in the background so the visitor never leaves our site.
     e.preventDefault();
     var btn = form.querySelector('button[type="submit"]');
     var data = Object.fromEntries(new FormData(form));
@@ -247,8 +247,7 @@
       .map(function (p) { return p[0] + ': ' + p[1]; }).join('\n');
     if (picks) data.message = picks + (data.message ? '\n\n' + data.message : '');
     data.package = data.package || 'Not sure yet, help me choose';
-    data._subject = 'Brine Creative consult request: ' + data.business;
-    data._cc = data.email;
+    data.subject = 'Brine Creative consult request: ' + data.business;
     btn.disabled = true;
     status.hidden = false;
     status.dataset.kind = 'ok';
@@ -270,33 +269,24 @@
       } catch (err) { window.location.href = 'thanks.html'; }
     }
 
-    // >>> Paste the Google Apps Script web app URL here (see google-form-mailer.gs). Empty = use FormSubmit.
-    var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwJNkupeDy4ooZUXIi6_1I7VUnSX8MhSbO5boVh7E5vx67xWGhakM05u5pyI2cGjO1EDw/exec';
-    var send = SCRIPT_URL
-      // text/plain body keeps it a "simple" request, so no CORS preflight to Google
-      ? fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) })
-      : fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data),
-          signal: AbortSignal.timeout ? AbortSignal.timeout(45000) : undefined
-        });
-    send
+    // Web3Forms emails the request to us. Reply-to is set to the visitor's email automatically.
+    delete data.redirect;
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined
+    })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (String(res.success) !== 'true') throw new Error(res.message || 'not sent');
+        if (!res.success) throw new Error(res.message || 'not sent');
         showBooking();
       })
       .catch(function () {
-        // Background send failed (slow reply, ad blocker, flaky network). Fall back to a normal
-        // form post so the request still reaches us; FormSubmit then sends the visitor to thanks.html.
-        status.textContent = 'Still sending...';
-        clearSaved();
-        [['_subject', data._subject], ['_cc', data._cc], ['_next', new URL('thanks.html', location.href).href]].forEach(function (p) {
-          var input = form.querySelector('input[name="' + p[0] + '"]') || form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name: p[0] }));
-          input.value = p[1];
-        });
-        HTMLFormElement.prototype.submit.call(form);
+        // Answers stay saved in the browser, so a retry loses nothing.
+        btn.disabled = false;
+        status.dataset.kind = 'error';
+        status.innerHTML = 'That didn\'t go through. Try again, or call <a href="tel:+19705873824">(970) 587-3824</a> / email <a href="mailto:BrineCreative@brinemarketing.com">BrineCreative@brinemarketing.com</a>.';
       });
   });
 
