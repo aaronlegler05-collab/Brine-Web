@@ -6,7 +6,7 @@
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll('.head, .reel, .statement p, .svc .card, .compare .col, .steps li, .plan, .founder, .cta-box, .chapter, .life-item')
+    document.querySelectorAll('.head, .reel, .statement p, .svc .card, .compare .col, .steps li, .plan, .founder, .cta-box, .chapter, .life-item, .review')
       .forEach(function (el) { el.classList.add('rv'); io.observe(el); });
   }
 
