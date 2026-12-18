@@ -89,7 +89,26 @@ a{color:inherit}
 .card{position:relative;overflow:hidden;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 
 /* Our work */
-.reels{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;max-width:940px;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{scroll-snap-align:start}.reels-nav{display:flex;justify-content:center;gap:10px;margin-top:22px}.reels-nav button{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .2s,color .2s,opacity .2s}.reels-nav button:hover:not(:disabled){background:var(--lime);color:var(--ink)}.reels-nav button:disabled{opacity:.35;cursor:default}.reels-nav[hidden]{display:none}.reels-nav svg{width:20px;height:20px}.reels-nav .prev svg{transform:scaleX(-1)}
+.reels{--w:min(300px,64vw);display:grid;justify-items:center;overflow:hidden;padding:8px 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);outline-offset:4px}
+.reels.dragging{cursor:grabbing}
+.reels .reel{grid-area:1/1;width:var(--w);transition:transform .55s var(--ease),opacity .55s var(--ease),filter .55s var(--ease)}
+.reels.dragging .reel{transition:none}
+.reels .reel:not(.on){cursor:pointer}
+.reels .reel:not(.on) video{pointer-events:none}
+.reel-ctrl{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,22px);max-width:560px;margin:26px auto 0;padding:0 8px}
+.reel-ctrl button{flex:none;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.reel-ctrl button:hover{background:var(--lime);color:var(--ink)}
+.reel-ctrl button:active{transform:scale(.92)}
+.reel-ctrl svg{width:20px;height:20px}
+.reel-ctrl .prev svg{transform:scaleX(-1)}
+.reel-dots{display:flex;align-items:center;gap:6px}
+.reel-dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.reel-dots button::before{content:"";width:10px;height:10px;border-radius:999px;background:rgba(238,240,225,.2);transition:background .2s,transform .3s var(--ease)}
+.reel-dots button:hover::before{background:rgba(238,240,225,.4)}
+.reel-dots button[aria-current="true"]::before{transform:scaleX(2.4);background:var(--lime)}
+.reels.packed .reel{transition:none}
+.reels.burst .reel{transition:transform 1.1s var(--ease),opacity .8s var(--ease),filter 1.1s var(--ease)}
+@media (prefers-reduced-motion:reduce){.reels .reel{transition:none}}
 .reel{padding:12px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .reel-ph,.reel video{aspect-ratio:9/16;width:100%;border-radius:12px;object-fit:cover;background:var(--card-2)}
 .reel-ph{display:grid;place-items:center;background:radial-gradient(120% 70% at 50% 110%,rgba(168,214,91,.35),transparent 60%),linear-gradient(170deg,var(--brine),#12261a 70%)}
@@ -267,9 +286,6 @@ a{color:inherit}
   .pill{width:100%;max-width:520px}
   .svc,.compare,.notes{grid-template-columns:1fr}
   .svc .wide{grid-column:auto}
-  .reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
-  .reels::-webkit-scrollbar{display:none}
-  .reel{scroll-snap-align:center}
   .hero{padding:140px 18px 200px}
 }
 @media (max-width:560px){
@@ -344,7 +360,7 @@ a{color:inherit}
 .review figcaption b{display:block;color:var(--text);font-size:1.08rem;margin-bottom:2px}
 .review .avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:800;font-size:.95rem;flex:none}
 @media (prefers-reduced-motion:no-preference){
-  .review.rv .stars svg{opacity:0;transform:scale(.3) rotate(-30deg);transition:opacity .4s var(--ease),transform .6s cubic-bezier(.34,1.8,.5,1)}
+  .review.rv .stars svg{opacity:0;transform:scale(.3) rotate(-30deg);transition:opacity .4s var(--ease),transform .6s var(--ease)}
   .review.in .stars svg{opacity:1;transform:none}
   .review.in .stars svg:nth-child(2){transition-delay:.1s}
   .review.in .stars svg:nth-child(3){transition-delay:.2s}
@@ -447,3 +463,20 @@ body:has(.notice:not([hidden])) .totop{display:none}
   .foot{padding-top:48px}
 }
 @media (min-width:761px){.dots{display:none}}
+
+/* Process: cards start stacked in a deck and spread out as you scroll (home.js adds .stack-on) */
+.stack-on .steps{position:relative}
+.stack-on .steps li{position:relative;padding:28px 22px;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 18px 40px -24px rgba(0,0,0,.8);will-change:transform}
+.stack-on .steps li::before{content:"Step " counter(step);counter-increment:step;display:block;margin-bottom:12px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+.stack-on .steps{counter-reset:step}
+@media (min-width:761px){
+  .stack-on{height:230vh;padding-top:0;padding-bottom:0}
+  .stack-pin{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px 0 40px}
+}
+@media (max-width:760px){.stack-on .steps li::before{grid-column:1/-1;margin-bottom:8px}}
+
+/* Arrows + dots under the swipeable plans and add-ons (phones only) */
+.swipe-ctrl{margin-top:14px}
+.swipe-ctrl .dots{margin-top:0}
+.reel-ctrl button:disabled{opacity:.35;cursor:default;background:var(--card);color:var(--text)}
+@media (min-width:761px){.swipe-ctrl{display:none}}
